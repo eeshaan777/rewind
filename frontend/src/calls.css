@@ -1,0 +1,51 @@
+.views { display:flex; gap:14px; padding-inline:calc(var(--inset) - 6px); background:var(--panel);
+  border-bottom:1px solid var(--edge); flex-shrink:0; height:var(--bar) }
+.views button { height:100%; padding:0 7px; gap:9px; border-radius:0; font-weight:525; font-size:13px;
+  color:var(--muted); border-block:2px solid transparent; white-space:nowrap }
+.views button[aria-pressed=true] { border-bottom-color:var(--violet); color:#edeafc }
+.views button[aria-pressed=true] svg { color:var(--purple) }
+.views svg { width:16px; height:16px }
+.calls { display:flex; flex-direction:column; border-top:1px solid var(--edge); flex:0 1 auto;
+  min-height:min(var(--console),30%); max-height:38% }
+.calls .views { height:43px; background:#121721 }
+.calls.branching { min-height:min(450px,57%); max-height:62% }
+.stack { padding:13px var(--inset) 16px; overflow:auto }
+.stack small { color:var(--muted); font-size:11px }
+.stack button { width:100%; min-height:41px; padding:8px 12px; justify-content:start; gap:9px;
+  font:13px var(--mono); border:1px solid transparent; text-align:left; overflow-wrap:anywhere }
+.stack button+button { margin-top:3px }
+.stack span { margin-left:auto; font-size:12px; color:#acb7cc; white-space:nowrap }
+.stack button[aria-pressed=true] { color:#c7b4ff; border-color:#493977; background:#231d3a }
+.stack button[aria-pressed=false] svg { opacity:0 }
+.legend { display:flex; justify-content:center; gap:20px; color:var(--muted); font-size:11px; padding:11px 5px }
+.legend span { display:flex; align-items:center; gap:6px }
+.legend span:before { content:''; width:7px; height:7px; border:1px dashed currentColor; border-radius:50% }
+.legend span:first-child:before { background:var(--purple); border:0 }
+.legend span:nth-child(2):before { background:var(--mint); border:0; border-radius:2px }
+.tree-scroll { flex:1; display:grid; overflow:auto; background:radial-gradient(#242b38 .9px,transparent 1px) center / 16px 16px }
+.tree { position:relative; margin:auto }
+.tree svg { max-width:none; fill:none; stroke:#455069; stroke-width:1.5 }
+.tree .branch { stroke:var(--mint) }
+.tree button { scroll-margin:8px; position:absolute; transform:translate(-50%,-50%); width:88px; height:34px; gap:6px; background:#171e29; color:#a6b1c6; border:1px dashed #505b70; font:12px var(--mono) }
+.tree button span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.tree small { color:var(--muted); font-size:10px }
+.tree button.on-stack { color:var(--mint); background:#142826; border:1px solid #377967 }
+.tree button[aria-pressed=true] { border:1px solid #a784ff; background:#37265e; color:#eeeaff; box-shadow:0 0 0 3px #9667ff20 }
+.tree button:hover:enabled { border-color:#dfd5fe }
+@container(max-width:465px) {
+  .views { padding-inline:9px; gap:6px }
+  .views button { font-size:12px; padding:0 5px; gap:5px }
+  .views svg { width:14px }
+  .stack { padding:10px 12px }
+}
+@container(max-width:345px) {
+  .views { padding-inline:4px; gap:3px }
+  .views button { padding:0 4px; gap:4px }
+  .views svg { display:none }
+  .legend { gap:8px; font-size:10px }
+}
+@media(max-height:675px) {
+  .calls .views { height:38px }
+  .stack { padding-block:8px }
+  .stack button { min-height:34px }
+}

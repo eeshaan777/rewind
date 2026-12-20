@@ -1,0 +1,13 @@
+.venv*/
+__pycache__/
+trace.json
+
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+release/
+*.pyc
+.env
+.env.*

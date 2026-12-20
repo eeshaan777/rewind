@@ -1,0 +1,122 @@
+[
+  {
+    "case": "search",
+    "steps": 15,
+    "samplesMs": [
+      209.2,
+      197.65,
+      191.83
+    ],
+    "medianMs": 197.65,
+    "jsonBytes": 7154,
+    "gzipBytes": 416,
+    "normalizedSha256": "67d9a0e82db8",
+    "peakApiKiB": 56768,
+    "peakChildKiB": 77216
+  },
+  {
+    "case": "fibonacci",
+    "steps": 39,
+    "samplesMs": [
+      225.47,
+      214.45,
+      217.59
+    ],
+    "medianMs": 217.59,
+    "jsonBytes": 21836,
+    "gzipBytes": 687,
+    "normalizedSha256": "7190db4b3e45",
+    "peakApiKiB": 57244,
+    "peakChildKiB": 77460
+  },
+  {
+    "case": "references",
+    "steps": 17,
+    "samplesMs": [
+      192.36,
+      192.51,
+      180.08
+    ],
+    "medianMs": 192.36,
+    "jsonBytes": 13091,
+    "gzipBytes": 619,
+    "normalizedSha256": "10aff44583b5",
+    "peakApiKiB": 56968,
+    "peakChildKiB": 77364
+  },
+  {
+    "case": "vector",
+    "steps": 10,
+    "samplesMs": [
+      489.26,
+      498.57,
+      495.75
+    ],
+    "medianMs": 495.75,
+    "jsonBytes": 4832,
+    "gzipBytes": 508,
+    "normalizedSha256": "37493fab0487",
+    "peakApiKiB": 56764,
+    "peakChildKiB": 124620
+  },
+  {
+    "case": "prefix",
+    "steps": 32,
+    "samplesMs": [
+      728.14,
+      732.17,
+      745.04
+    ],
+    "medianMs": 732.17,
+    "jsonBytes": 14335,
+    "gzipBytes": 548,
+    "normalizedSha256": "6ad52c6d73d6",
+    "peakApiKiB": 56712,
+    "peakChildKiB": 170448
+  },
+  {
+    "case": "loop",
+    "steps": 500,
+    "samplesMs": [
+      287.25,
+      295.92,
+      308.96
+    ],
+    "medianMs": 295.92,
+    "jsonBytes": 77734,
+    "gzipBytes": 1756,
+    "normalizedSha256": "aefd6e6dd784",
+    "peakApiKiB": 58744,
+    "peakChildKiB": 77200
+  },
+  {
+    "case": "array",
+    "steps": 500,
+    "samplesMs": [
+      383.13,
+      366.31,
+      380.92
+    ],
+    "medianMs": 380.92,
+    "jsonBytes": 310769,
+    "gzipBytes": 3724,
+    "normalizedSha256": "ee6b1d0a7c35",
+    "peakApiKiB": 65616,
+    "peakChildKiB": 77244
+  },
+  {
+    "case": "recursion",
+    "steps": 124,
+    "samplesMs": [
+      289.68,
+      297.77,
+      299.62
+    ],
+    "medianMs": 297.77,
+    "jsonBytes": 413810,
+    "gzipBytes": 3683,
+    "normalizedSha256": "fa61eb5a9d64",
+    "peakApiKiB": 64916,
+    "peakChildKiB": 77976
+  }
+]

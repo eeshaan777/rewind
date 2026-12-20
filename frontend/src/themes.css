@@ -1,0 +1,69 @@
+.theme-picker { position:relative; margin-right:-8px }
+.theme-picker summary { display:grid; place-items:center; width:30px; height:30px; color:var(--muted); border-radius:6px }
+.theme-picker summary::-webkit-details-marker { display:none }
+.theme-picker[open] summary { background:var(--hover); color:var(--purple) }
+.theme-picker>div { position:absolute; right:0; top:38px; width:176px; padding:5px; border:1px solid var(--edge);
+  border-radius:10px; background:var(--panel); box-shadow:0 10px 35px #0003 }
+.theme-picker button { width:100%; justify-content:start; gap:10px; padding:10px; font-size:13px }
+.theme-picker button[aria-pressed=true] { background:var(--hover); color:var(--purple) }
+.theme-picker button svg:last-child:not(:first-child) { margin-left:auto }
+@media(max-width:600px) {
+  .theme-picker { margin-right:0 }
+  .picker select { max-width:27vw }
+  .brand { font-size:0; gap:0 }
+}
+
+:root[data-theme=paper] {
+  color-scheme:light;
+  --canvas:#fcfcfa; --surface:#fff; --panel:#f2f3f6; --hover:#e6e9f0;
+  --edge:#d6dae3; --soft-edge:#e6e8ee; --text:#202a3c; --muted:#506079; --dim:#58667a;
+  --purple:#6031bd; --violet:#7143ce; --mint:#00674c; --amber:#905000; --coral:#b11c39;
+  --cyan:#00687c; --blue:#205aa2;
+  --raised:#f1f3f8; --selected:#eee8ff; --linked:#e3f6fa; --positive:#dff6ec; --pivot:#fff1d4;
+}
+:root[data-theme=lagoon] {
+  --canvas:#081b23; --surface:#0b212b; --panel:#102c37; --hover:#193c48;
+  --edge:#254652; --soft-edge:#1b3844; --text:#e3f3f7; --muted:#abc5cf; --dim:#92b2bf;
+  --purple:#68e4ce; --violet:#2ccbb6; --mint:#b0e597; --cyan:#79dbfe; --blue:#9ddafa;
+  --raised:#153441; --selected:#103f41; --linked:#113b51; --positive:#193c32; --pivot:#42321b;
+}
+[data-theme=lagoon] .primary { background:#087266 }
+[data-theme=lagoon] .primary:hover:enabled { background:#086156 }
+[data-theme=lagoon] .brand img { filter:hue-rotate(-95deg) }
+[data-theme=paper] .run.stop kbd { color:var(--coral) }
+[data-theme=paper] .safety { color:#774312 }
+[data-theme=paper] .monaco-editor .stop-margin { border-color:#bc7200 }
+[data-theme=paper] .monaco-editor .arrow::before { background:#995400 }
+[data-theme=paper] :is(.track,.timeline i:not(.passed)) { background:#abb4c6 }
+[data-theme=paper] .monaco-editor .line-numbers:hover { color:#532ca5 !important }
+[data-theme=paper] .tree-scroll { background:radial-gradient(#d9dce7 1px,transparent 1px) center/16px 16px }
+[data-theme=paper] .tree svg { stroke:#99a5ba }
+[data-theme=paper] .tree .branch { stroke:var(--mint) }
+[data-theme=paper] .step-actions { border-color:var(--edge) }
+[data-theme=paper] .trend-cursor i { background:#a66a15 }
+[data-theme=paper] .trend button::before { background:var(--edge) }
+[data-theme=paper] .observation-track { background:none }
+[data-theme=paper] .brand::after { background:var(--edge) }
+[data-theme=paper] .language { border-color:var(--edge) }
+[data-theme=paper] .divider { color:var(--muted) }
+
+:root:is([data-theme=paper],[data-theme=lagoon]) {
+  & :is(.brand,.picker select,.status.ok,.step strong,.views button[aria-pressed=true],
+    .array-name button,.controls button:not(.primary),.step-actions button,.cell b:not(.changed),.speed select) { color:var(--text) }
+  & :is(.picker svg:first-child,.stack span,.views small,h2>small) { color:var(--muted) }
+  & :is(.calls .views,aside th,.guides>div) { background:var(--panel); border-color:var(--edge) }
+  & :is(.speed select,.history-picker select,.binding button,.cell b,.views small,h2>small,kbd,.tree button) {
+    background:var(--raised); border-color:var(--edge) }
+  & kbd:not(.run kbd) { color:var(--text) }
+  & .run.primary kbd { background:#0002; color:white; border-color:#ffffff40 }
+  & :is(aside tbody tr:hover,.guides label:hover,.trend button:hover,.binding button:hover) { background:var(--hover) }
+  & :is(.cell.guided b,.stack button[aria-pressed=true],.tree button[aria-pressed=true]) {
+    background:var(--selected); color:var(--purple); border-color:var(--violet) }
+  & .cell.guided.pivot b { background:var(--pivot); color:var(--amber); border-color:#c49041 }
+  & :is(.cell.pointed b,.binding button:last-child,.storage .highlight) { background:var(--linked); border-color:var(--cyan) }
+  & :is(.tree button.on-stack:not([aria-pressed=true]),.cell b.changed) { background:var(--positive); color:var(--mint); border-color:var(--mint) }
+  & .tree button:not(.on-stack) { color:var(--muted); border-color:var(--dim) }
+  & .trend button svg { stroke:var(--violet) }
+  & .cell:hover b { border-color:var(--purple) }
+  & aside td button:hover:enabled { color:var(--blue) }
+}

@@ -1,0 +1,43 @@
+#!/bin/sh
+# Start a local Rewind checkout. Never expose the native runner off loopback.
+set -eu
+cd "$(dirname "$0")"
+
+case "${1:-start}" in
+  start|build|check) mode=${1:-start} ;;
+  *) printf '%s\n' 'Usage: ./rewind [start|build|check]'
+     [ "$1" = "--help" ] && exit 0
+     exit 2 ;;
+esac
+
+for tool in g++ gdb node npm uv; do
+  command -v "$tool" >/dev/null || { echo "Install $tool and retry." >&2; exit 1; }
+done
+if [ ! -x .venv/bin/python ]; then
+  python=${PYTHON:-/usr/bin/python}
+  if [ ! -x "$python" ]; then python=${PYTHON:-3.14}; fi
+  uv venv --python "$python" .venv
+fi
+uv pip install --python .venv/bin/python -r requirements.txt
+
+(
+  cd frontend
+  if [ ! -x node_modules/.bin/vite ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+    npm ci --no-audit --no-fund
+  fi
+  if [ "$mode" != start ] || [ ! -f dist/index.html ] ||
+     [ -n "$(find src public index.html pack.mjs package.json package-lock.json vite.config.ts tsconfig.json \
+       -newer dist/index.html -print -quit)" ]; then
+    npm run build
+  fi
+)
+case "$mode" in
+  build) exit 0 ;;
+  check) .venv/bin/python -m unittest discover -s tests -v
+         cd frontend
+         npm test -- --workers=2
+         npm run test:release
+         exit 0 ;;
+esac
+printf '\n%s\n%s\n\n' 'Open http://127.0.0.1:8000/' 'Trusted C++ only. Run executes code with your user permissions.'
+exec .venv/bin/python -m uvicorn backend.serve:app --host 127.0.0.1 --port 8000 --no-access-log

@@ -1,0 +1,130 @@
+.brand { gap:9px; font-size:21px; font-weight:670; letter-spacing:-.95px; color:#f2f3fa }
+.brand img { width:32px }
+.brand::after { content:''; width:1px; height:22px; background:#323846; margin-left:13px }
+.picker,.speed { position:relative; min-width:0; color:var(--muted); justify-content:center }
+.picker svg,.speed svg { position:absolute; pointer-events:none }
+.picker svg:first-child { left:10px; color:#a7b1c5 }
+.picker svg:last-child { right:8px }
+.picker select { font-weight:510; color:#d6deec; font-size:13px; height:34px; padding:0 30px 0 34px;
+  field-sizing:content; max-width:28vw; text-overflow:ellipsis }
+.picker:hover select { background:var(--hover) }
+.status-wrap { display:flex; align-items:center; gap:11px; margin-left:auto; white-space:nowrap }
+.status { font-size:12.5px; font-weight:480; gap:9px }
+.status::before { content:''; height:7px; width:7px; background:currentColor; border-radius:50%; box-shadow:0 0 0 4px #ffffff06 }
+.status.ok { color:#bfccdf }
+.status.ok::before { background:var(--mint); box-shadow:0 0 0 4px #60eab413 }
+.status.idle { color:var(--muted) }
+.status.active { color:var(--purple) }
+.status.active::before { background:none; width:13px; height:13px; box-shadow:none;
+  border:2px solid; border-right-color:transparent; animation:spin .9s linear infinite }
+.status-wrap small { font:11px var(--mono); color:var(--muted) }
+button.help svg { width:19px; height:19px }
+.run { height:36px; padding:0 10px 0 15px; gap:9px; min-width:125px; font-size:13px; border-radius:8px }
+.run kbd { margin-left:5px; font-size:10.5px; background:#26106035; border-color:#fffcff22; color:white }
+.run.stop { color:var(--coral); border:1px solid #f980863d; background:#ff808015 }
+.run.stop kbd { background:#ff808011 }
+.run.stop:hover { background:#ff808027 }
+dialog { background:var(--panel); color:var(--text); border:1px solid #384259; border-radius:14px;
+  margin:auto; box-shadow:0 28px 100px #0009; width:min(475px,94vw); max-height:90dvh }
+dialog::backdrop { background:#03050adb; backdrop-filter:blur(3px) }
+dialog>div { padding:18px 23px 24px }
+dialog h2 { font-size:17px; padding-bottom:4px }
+dialog h2 button { margin-left:auto }
+dialog p, .safety { margin:10px 0; color:var(--muted); font-size:13px; line-height:1.55 }
+dialog dl { border-block:1px solid var(--edge); font-size:13px; padding:12px 0; margin:16px 0 }
+dialog dl div,dialog dd,.safety { display:flex; gap:5px }
+dialog dl div { justify-content:space-between; align-items:center; min-height:29px }
+.safety { color:#d9c5a4; gap:10px; margin:18px 0 0 }
+.safety svg { width:18px; height:18px; margin-top:2px }
+
+article { container-type:inline-size; display:grid; grid-template-rows:var(--bar) minmax(0,1fr) var(--console); min-width:0; min-height:0 }
+article.expanded { grid-template-rows:var(--bar) minmax(0,1fr) 52% }
+.file { background:var(--surface); padding:0 12px 0 var(--pad); gap:4px; border-bottom:1px solid var(--edge) }
+.file h2 { font:13px var(--mono); max-width:55%; overflow:hidden; white-space:nowrap; margin-right:10px }
+.file h2 img { width:18px }
+.file h2 i,.console button i { display:inline-block; border-radius:50%; background:var(--purple); width:6px; height:6px; flex:none }
+.file span { font:11px var(--mono); color:var(--amber); white-space:nowrap }
+.language { margin-left:auto; font:12px var(--mono); color:var(--muted); padding:0 14px; margin-right:7px; border-right:1px solid #343b48 }
+.editor-loading { display:grid; place-items:center; color:var(--muted); font:12px var(--mono) }
+.monaco-editor .rewind-stop { background:#f7b43814; border-block:1px solid #efb44022 }
+.monaco-editor .stop-margin { background:linear-gradient(90deg,#fabb5321,#f7b43814); border-left:3px solid #efb44c }
+.monaco-editor .current-number { color:var(--amber) !important }
+.monaco-editor .error-line { background:#fa70751f; border-block:1px solid #fa707535 }
+.monaco-editor .error-number { color:var(--coral) !important }
+.monaco-editor .arrow { display:grid; place-items:center }
+.monaco-editor .arrow::before { content:''; width:9px; height:11px; background:var(--amber); clip-path:polygon(0 0,100% 50%,0 100%) }
+.monaco-editor .marker::before { content:''; display:block; width:9px; height:9px; border-radius:50%; background:var(--violet) }
+.monaco-editor .line-numbers,.monaco-editor .glyph-margin { cursor:pointer }
+.monaco-editor .line-numbers:hover { color:#e1dbff !important }
+.console { border-top:1px solid var(--edge); display:grid; grid-template-rows:42px minmax(0,1fr); min-height:0; background:var(--canvas) }
+.console h2 { padding:0 12px 0 calc(var(--pad) - 6px); background:var(--surface); border-bottom:1px solid var(--edge); gap:5px }
+.console h2>button[aria-pressed] { gap:7px; color:var(--muted); padding:0 7px; height:100%; font-size:13px;
+  border-radius:0; border-block:2px solid transparent; white-space:nowrap; font-weight:510 }
+.console h2>button[aria-pressed=true] { color:var(--text); border-bottom-color:var(--violet) }
+.console button svg { width:15px }
+.console h2>span { font:11.5px var(--mono); margin-left:auto; gap:6px; display:flex; align-items:center; white-space:nowrap }
+.console button.icon { margin-left:4px }
+.console h2 button[aria-pressed]+button.icon { margin-left:auto }
+.console pre,.console textarea { padding:16px var(--pad); overflow:auto; white-space:pre-wrap;
+  overflow-wrap:anywhere; font:13.5px/1.65 var(--mono); min-width:0; resize:none }
+.console textarea:focus-visible { outline:1px solid #8064d2 }
+.console textarea::placeholder { color:var(--dim) }
+.diagnostics { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px }
+.diagnostics button { padding:2px 8px; background:#ff808011; border:1px solid #ff808038; font-size:12px }
+@container (max-width:510px) {
+  .console h2 { padding:0 6px; gap:2px }
+  .console h2>button[aria-pressed] { font-size:12px; padding-inline:4px; gap:4px }
+  .file { padding-inline:12px 7px }
+  .console button.icon { width:25px; margin-left:0 }
+  .language { font-size:11px; padding-inline:6px; margin-right:1px }
+}
+@container (max-width:405px) {
+  .console button[aria-pressed] svg,.console h2>span svg,.console .icon:not([aria-expanded]),.file span { display:none }
+  .console h2>span { font-size:10px }
+  .file h2 { font-size:12px; max-width:44% }
+  .file button { width:25px }
+}
+@media(max-width:960px) {
+  .run { min-width:80px }
+  .brand::after { margin-left:4px }
+  .status-wrap small { display:none }
+}
+@media(max-width:730px) {
+  .run { min-width:63px; padding:0 10px; gap:6px }
+  .brand { font-size:18px; gap:6px }
+  .brand img { width:24px }
+  .run kbd,.picker svg:first-child,.brand::after { display:none }
+  .picker select { padding:0 21px 0 5px; max-width:37vw }
+  .picker svg:last-child { right:4px }
+}
+@media(max-width:590px) {
+  .status { font-size:0; gap:0 }
+  .picker select { max-width:35vw }
+}
+.console .notes,.console>p { overflow:auto; color:var(--muted); font-size:12px; padding:12px var(--pad); line-height:1.65 }
+.notes span { margin-left:14px }
+.notes ul { margin-top:4px; color:var(--mint); font:13px/1.7 var(--mono); overflow-wrap:anywhere }
+.notes li::before { content:'›'; margin-right:8px }
+.notes p+p { margin-top:4px; color:var(--text) }
+.monaco-editor .recorded::after { content:''; position:absolute; top:calc(50% - 1.5px); left:9px; height:3px; width:3px; border-radius:50%; background:#62588a }
+.monaco-editor .arrow::before { z-index:1 }
+@container(max-width:580px) {
+  .console h2 { padding-inline:6px; gap:1px }
+  .console h2 button[aria-pressed] { font-size:12px; padding-inline:5px }
+  .console h2 button[aria-pressed] svg { display:none }
+  .console h2>span { font-size:10px }
+}
+@container(max-width:438px) {
+  .console h2>span svg,.console .icon:not([aria-expanded]) { display:none }
+  .console h2 button[aria-pressed] { font-size:11px; padding-inline:4px }
+}
+@container(max-width:345px) {
+  .console { grid-template-rows:auto minmax(0,1fr) }
+  .console h2 { flex-wrap:wrap; justify-content:start; padding-block:4px }
+  .console h2 button[aria-pressed] { height:25px }
+  .console h2>span { width:100%; order:2; padding:1px 4px }
+  .console h2 .icon[aria-expanded] { margin-left:auto; height:26px }
+}
+.line-tag { gap:6px; padding:5px 7px; color:var(--dim) }
+.line-tag[aria-pressed=true] { color:var(--purple); background:#966cff12 }
+@container(max-width:405px) { .line-tag { display:none } }
