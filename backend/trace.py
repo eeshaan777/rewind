@@ -143,7 +143,7 @@ async def debug(root: Path, limit: int) -> dict:
     gdb = await asyncio.create_subprocess_exec(
         "gdb", "-nx", "-q", "--interpreter=mi3", "-iex", "set debuginfod enabled off",
         "-iex", "set auto-load off", "-ex", "set confirm off", "-ex", "skip -gfi /usr/*",
-        "-ex", "set print frame-arguments none",
+        "-ex", "set print frame-arguments none", "-ex", "catch catch",
         "-ex", "skip -rfu ^(std::|__gnu_cxx::|__cxxabiv1::)",
         "-x", str(SNAPSHOT), "./program", cwd=root, start_new_session=True,
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, limit=2**22)

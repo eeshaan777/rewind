@@ -57,6 +57,16 @@ class Snapshot(gdb.MICommand):
             location = frame.find_sal()
             user_frame = location.line and location.symtab and location.symtab.filename == "main.cpp"
             if not frames and not user_frame:
+                # A C++ catchpoint can be the only stop between an unwound
+                # invocation and its sibling at the same call site.
+                depth = 0
+                caller = frame.older()
+                while caller:
+                    sal = caller.find_sal()
+                    if sal.symtab and sal.symtab.filename == "main.cpp":
+                        depth += 1
+                    caller = caller.older()
+                del self.active[depth:]
                 return {"snapshot": '{"external":true}'}
             if user_frame:
                 if len(frames) >= MAX_FRAMES:
